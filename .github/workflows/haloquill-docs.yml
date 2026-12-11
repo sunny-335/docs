@@ -1,0 +1,54 @@
+name: Build HaloQuill Docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'HaloQuill/**'
+      - '.github/workflows/haloquill-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haloquill-docs-dist
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    name: 构建并发布到 dist/HaloQuill
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 检出文档源码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: HaloQuill/package-lock.json
+
+      - name: 安装依赖
+        working-directory: HaloQuill
+        run: npm ci
+
+      - name: 构建 VitePress
+        working-directory: HaloQuill
+        run: npm run docs:build
+
+      - name: 发布静态产物
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: dist
+          publish_dir: ./HaloQuill/.vitepress/dist
+          destination_dir: HaloQuill
+          keep_files: true
+          commit_message: 'docs: build HaloQuill ${{ github.sha }}'
