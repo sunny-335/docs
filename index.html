@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="项目文档中心：集中查阅项目介绍、使用指南、部署方案与开发文档。">
+  <meta name="description" content="NY 文档中心：集中查阅项目介绍、使用指南、部署方案与开发文档。">
   <meta name="theme-color" content="#0f766e">
-  <title>项目文档中心 · Docs</title>
+  <title>NY 文档中心</title>
   <style>
     :root {
       color-scheme: light;
@@ -149,7 +149,7 @@
     .project-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
     .project-count strong { margin-right: 5px; color: var(--brand); font-size: 20px; }
 
-    .project-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr); gap: 22px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
     .project-card, .docs-note {
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -161,6 +161,7 @@
     .project-card:hover { border-color: var(--brand-bright); transform: translateY(-4px); }
     .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
     .project-logo { width: 58px; height: 58px; border-radius: 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); }
+    .project-logo-text { display: grid; place-items: center; background: #18181b; color: #fff; font-size: 19px; font-weight: 750; letter-spacing: -0.04em; }
     .status {
       display: inline-flex;
       align-items: center;
@@ -183,9 +184,9 @@
     .primary-link:hover .arrow { transform: translateX(3px); }
     .primary-link .arrow { transition: transform 0.2s; }
 
-    .docs-note { padding: 30px; box-shadow: none; background: transparent; }
+    .docs-note { grid-column: 1 / -1; padding: 30px; box-shadow: none; background: transparent; }
     .docs-note h2 { margin: 0 0 22px; font-size: 16px; }
-    .note-list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+    .note-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
     .note-list li { padding-top: 20px; border-top: 1px solid var(--line); }
     .note-list strong { display: block; margin-bottom: 6px; font-size: 13px; }
     .note-list span { color: var(--muted); font-size: 13px; line-height: 1.75; }
@@ -223,9 +224,9 @@
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="项目文档中心首页">
-        <span class="brand-mark">D.</span>
-        <span>Docs<small>项目文档中心</small></span>
+      <a class="brand" href="/" aria-label="NY 文档中心首页">
+        <span class="brand-mark">NY</span>
+        <span>NY 文档中心<small>项目文档与使用指南</small></span>
       </a>
       <nav class="nav" aria-label="主导航">
         <a href="#projects">项目列表</a>
@@ -248,7 +249,7 @@
           <h2 id="projects-title">项目文档</h2>
           <p>选择项目，查看完整的使用与开发指南。</p>
         </div>
-        <span class="project-count"><strong>01</strong> 个可用项目</span>
+        <span class="project-count"><strong>03</strong> 个可用项目</span>
       </div>
 
       <div class="project-grid">
@@ -271,6 +272,42 @@
           </div>
         </article>
 
+        <article class="project-card">
+          <div class="project-top">
+            <img class="project-logo" src="/WarmIsland/favicon.ico" alt="WarmIsland 暖屿标志" width="58" height="58">
+            <span class="status">持续更新</span>
+          </div>
+          <h3>WarmIsland 暖屿</h3>
+          <p class="project-description">具有独特气质的 Halo 生活博客主题。提供暖色视觉、响应式布局、深色模式，以及瞬间、图库、友情链接和订阅等插件页面集成。</p>
+          <ul class="tags" aria-label="项目技术标签">
+            <li>Halo 主题</li>
+            <li>响应式</li>
+            <li>深色模式</li>
+          </ul>
+          <div class="project-links">
+            <a class="primary-link" href="/WarmIsland/">阅读项目文档 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="secondary-link" href="https://github.com/sunny-335/halo-theme-WarmIsland">查看项目源码</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-logo project-logo-text" aria-hidden="true">AI</span>
+            <span class="status">持续更新</span>
+          </div>
+          <h3>AI 回评</h3>
+          <p class="project-description">Halo 智能评论回复插件。支持情感分析、多 AI 角色、前置过滤、黑白名单、草稿审核、对话上下文与评论数据管理。</p>
+          <ul class="tags" aria-label="项目技术标签">
+            <li>Halo 插件</li>
+            <li>AI 回评</li>
+            <li>情感分析</li>
+          </ul>
+          <div class="project-links">
+            <a class="primary-link" href="/comment-ai-autopilot/">阅读项目文档 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="secondary-link" href="https://github.com/sunny-335/plugin-comment-ai-autopilot">查看项目源码</a>
+          </div>
+        </article>
+
         <aside class="docs-note" aria-labelledby="notes-title">
           <h2 id="notes-title">关于文档中心</h2>
           <ul class="note-list">
@@ -285,7 +322,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>© 2026 Docs · 让每一份项目文档都清晰可用</span>
+      <span>© 2026 NY 文档中心 · 让每一份项目文档都清晰可用</span>
       <a href="https://github.com/sunny-335/docs">由 GitHub Actions 自动构建与发布</a>
     </div>
   </footer>
