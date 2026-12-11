@@ -57,7 +57,9 @@ npm run build
 
 ## 文档开发
 
-本文档源码位于 `sunny-335/docs` 仓库的 `HaloQuill/` 目录，使用 VitePress：
+文档中心首页源码位于 `sunny-335/docs` 仓库根目录的 `index.html`，展示当前可用的项目文档入口。
+
+HaloQuill 文档源码位于同一仓库的 `HaloQuill/` 目录，使用 VitePress，访问基础路径为 `/HaloQuill/`：
 
 ```bash
 git clone https://github.com/sunny-335/docs.git
@@ -77,7 +79,7 @@ npm run docs:preview
 
 `.github/workflows/haloquill-docs.yml` 在以下情况触发：
 
-- `main` 分支中的 `HaloQuill/**` 或工作流文件发生变化。
+- `main` 分支中的根目录 `index.html`、`HaloQuill/**` 或工作流文件发生变化。
 - 在 GitHub Actions 中手动运行工作流。
 
 执行流程：
@@ -86,10 +88,12 @@ npm run docs:preview
 main 分支文档源码
   → npm ci
   → npm run docs:build
-  → dist 分支 / HaloQuill/
+  → 合并根目录首页与 HaloQuill 构建产物
+  → dist/index.html
+  → dist/HaloQuill/
 ```
 
-发布步骤使用 `keep_files`，只更新 `HaloQuill/` 下的产物，保留 `dist` 分支中其他项目的文档。
+发布步骤使用 `keep_files`，更新首页与 `HaloQuill/` 产物的同时，保留 `dist` 分支中其他项目的文档。
 
 ## 反馈问题
 

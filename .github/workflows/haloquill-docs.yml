@@ -1,10 +1,11 @@
-name: Build HaloQuill Docs
+name: Build Docs
 
 on:
   push:
     branches:
       - main
     paths:
+      - 'index.html'
       - 'HaloQuill/**'
       - '.github/workflows/haloquill-docs.yml'
   workflow_dispatch:
@@ -13,12 +14,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: haloquill-docs-dist
+  group: docs-dist
   cancel-in-progress: true
 
 jobs:
   build-and-publish:
-    name: 构建并发布到 dist/HaloQuill
+    name: 构建首页与 HaloQuill 文档
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -43,12 +44,17 @@ jobs:
         working-directory: HaloQuill
         run: npm run docs:build
 
+      - name: 汇总首页与项目产物
+        run: |
+          mkdir -p .docs-publish/HaloQuill
+          cp index.html .docs-publish/index.html
+          cp -R HaloQuill/.vitepress/dist/. .docs-publish/HaloQuill/
+
       - name: 发布静态产物
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: dist
-          publish_dir: ./HaloQuill/.vitepress/dist
-          destination_dir: HaloQuill
+          publish_dir: ./.docs-publish
           keep_files: true
-          commit_message: 'docs: build HaloQuill ${{ github.sha }}'
+          commit_message: 'docs: build site ${{ github.sha }}'

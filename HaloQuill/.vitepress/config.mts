@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const base = process.env.DOCS_BASE || '/docs/HaloQuill/'
+const base = process.env.DOCS_BASE || '/HaloQuill/'
 
 const guideSidebar = [
   {
