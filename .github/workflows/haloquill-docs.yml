@@ -7,6 +7,8 @@ on:
     paths:
       - 'index.html'
       - 'HaloQuill/**'
+      - 'WarmIsland/**'
+      - 'comment-ai-autopilot/**'
       - '.github/workflows/haloquill-docs.yml'
   workflow_dispatch:
 
@@ -19,9 +21,9 @@ concurrency:
 
 jobs:
   build-and-publish:
-    name: 构建首页与 HaloQuill 文档
+    name: 构建首页与项目文档
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: 检出文档源码
@@ -34,21 +36,42 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: HaloQuill/package-lock.json
+          cache-dependency-path: |
+            HaloQuill/package-lock.json
+            WarmIsland/package-lock.json
+            comment-ai-autopilot/package-lock.json
 
-      - name: 安装依赖
+      - name: 安装 HaloQuill 文档依赖
         working-directory: HaloQuill
         run: npm ci
 
-      - name: 构建 VitePress
+      - name: 构建 HaloQuill 文档
         working-directory: HaloQuill
+        run: npm run docs:build
+
+      - name: 安装 WarmIsland 文档依赖
+        working-directory: WarmIsland
+        run: npm ci
+
+      - name: 构建 WarmIsland 文档
+        working-directory: WarmIsland
+        run: npm run docs:build
+
+      - name: 安装 AI 回评文档依赖
+        working-directory: comment-ai-autopilot
+        run: npm ci
+
+      - name: 构建 AI 回评文档
+        working-directory: comment-ai-autopilot
         run: npm run docs:build
 
       - name: 汇总首页与项目产物
         run: |
-          mkdir -p .docs-publish/HaloQuill
+          mkdir -p .docs-publish/HaloQuill .docs-publish/WarmIsland .docs-publish/comment-ai-autopilot
           cp index.html .docs-publish/index.html
           cp -R HaloQuill/.vitepress/dist/. .docs-publish/HaloQuill/
+          cp -R WarmIsland/.vitepress/dist/. .docs-publish/WarmIsland/
+          cp -R comment-ai-autopilot/.vitepress/dist/. .docs-publish/comment-ai-autopilot/
 
       - name: 发布静态产物
         uses: peaceiris/actions-gh-pages@v4

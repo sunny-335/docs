@@ -79,18 +79,19 @@ npm run docs:preview
 
 `.github/workflows/haloquill-docs.yml` 在以下情况触发：
 
-- `main` 分支中的根目录 `index.html`、`HaloQuill/**` 或工作流文件发生变化。
+- `main` 分支中的根目录 `index.html`、`HaloQuill/**`、`WarmIsland/**`、`comment-ai-autopilot/**` 或工作流文件发生变化。
 - 在 GitHub Actions 中手动运行工作流。
 
 执行流程：
 
 ```text
 main 分支文档源码
-  → npm ci
-  → npm run docs:build
-  → 合并根目录首页与 HaloQuill 构建产物
+  → 分别安装依赖并构建 HaloQuill、WarmIsland 与 AI 回评文档
+  → 合并根目录首页与各项目构建产物
   → dist/index.html
   → dist/HaloQuill/
+  → dist/WarmIsland/
+  → dist/comment-ai-autopilot/
 ```
 
 发布步骤使用 `keep_files`，更新首页与 `HaloQuill/` 产物的同时，保留 `dist` 分支中其他项目的文档。
