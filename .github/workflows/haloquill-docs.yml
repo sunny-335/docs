@@ -9,6 +9,7 @@ on:
       - 'HaloQuill/**'
       - 'WarmIsland/**'
       - 'comment-ai-autopilot/**'
+      - 'FlashTrip/**'
       - '.github/workflows/haloquill-docs.yml'
   workflow_dispatch:
 
@@ -40,6 +41,7 @@ jobs:
             HaloQuill/package-lock.json
             WarmIsland/package-lock.json
             comment-ai-autopilot/package-lock.json
+            FlashTrip/package-lock.json
 
       - name: 安装 HaloQuill 文档依赖
         working-directory: HaloQuill
@@ -65,13 +67,22 @@ jobs:
         working-directory: comment-ai-autopilot
         run: npm run docs:build
 
+      - name: 安装瞬旅 FlashTrip 文档依赖
+        working-directory: FlashTrip
+        run: npm ci
+
+      - name: 构建瞬旅 FlashTrip 文档
+        working-directory: FlashTrip
+        run: npm run docs:build
+
       - name: 汇总首页与项目产物
         run: |
-          mkdir -p .docs-publish/HaloQuill .docs-publish/WarmIsland .docs-publish/comment-ai-autopilot
+          mkdir -p .docs-publish/HaloQuill .docs-publish/WarmIsland .docs-publish/comment-ai-autopilot .docs-publish/FlashTrip
           cp index.html .docs-publish/index.html
           cp -R HaloQuill/.vitepress/dist/. .docs-publish/HaloQuill/
           cp -R WarmIsland/.vitepress/dist/. .docs-publish/WarmIsland/
           cp -R comment-ai-autopilot/.vitepress/dist/. .docs-publish/comment-ai-autopilot/
+          cp -R FlashTrip/.vitepress/dist/. .docs-publish/FlashTrip/
 
       - name: 发布静态产物
         uses: peaceiris/actions-gh-pages@v4

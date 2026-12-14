@@ -11,6 +11,7 @@
 | HaloQuill | [`HaloQuill/`](HaloQuill/) | `/HaloQuill/` | 轻量级 Halo 写作应用的安装、使用、部署与开发指南 |
 | WarmIsland 暖屿 | [`WarmIsland/`](WarmIsland/) | `/WarmIsland/` | Halo 博客主题的安装、配置、页面集成与常见问题 |
 | AI 回评 | [`comment-ai-autopilot/`](comment-ai-autopilot/) | `/comment-ai-autopilot/` | Halo 智能评论回复插件的部署、配置与使用说明 |
+| 瞬旅 FlashTrip | [`FlashTrip/`](FlashTrip/) | `/FlashTrip/` | AI 旅行规划应用的部署、功能指南、设置说明与离线使用 |
 
 ## 仓库结构
 
@@ -20,6 +21,7 @@
 ├─ HaloQuill/                    # HaloQuill VitePress 项目
 ├─ WarmIsland/                   # WarmIsland VitePress 项目
 ├─ comment-ai-autopilot/         # AI 回评 VitePress 项目
+├─ FlashTrip/                    # 瞬旅 FlashTrip VitePress 项目
 └─ .github/workflows/
    └─ haloquill-docs.yml         # 自动构建与发布工作流
 ```
@@ -38,7 +40,7 @@ npm ci
 npm run docs:dev
 ```
 
-WarmIsland 和 AI 回评文档使用相同命令，只需将目录替换为 `WarmIsland` 或 `comment-ai-autopilot`。
+WarmIsland、AI 回评和瞬旅 FlashTrip 文档使用相同命令，只需将目录替换为 `WarmIsland`、`comment-ai-autopilot` 或 `FlashTrip`。
 
 构建静态站点：
 
@@ -61,7 +63,7 @@ npm run docs:build
 
 当 `main` 分支中的首页、任一项目文档或工作流发生变化时，GitHub Actions 会：
 
-1. 使用 Node.js 22 和 `npm ci` 安装三个项目的锁定依赖。
+1. 使用 Node.js 22 和 `npm ci` 安装四个项目的锁定依赖。
 2. 分别运行 `npm run docs:build`。
 3. 汇总根目录首页和各项目构建产物。
 4. 将结果发布到 `dist` 分支。
@@ -73,7 +75,8 @@ dist/
 ├─ index.html
 ├─ HaloQuill/
 ├─ WarmIsland/
-└─ comment-ai-autopilot/
+├─ comment-ai-autopilot/
+└─ FlashTrip/
 ```
 
 工作流使用 `keep_files` 保留 `dist` 分支中未参与本次构建的其他内容，也支持在 Actions 页面手动触发。

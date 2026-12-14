@@ -149,7 +149,7 @@
     .project-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
     .project-count strong { margin-right: 5px; color: var(--brand); font-size: 20px; }
 
-    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .project-card, .docs-note {
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -249,7 +249,7 @@
           <h2 id="projects-title">项目文档</h2>
           <p>选择项目，查看完整的使用与开发指南。</p>
         </div>
-        <span class="project-count"><strong>03</strong> 个可用项目</span>
+        <span class="project-count"><strong>04</strong> 个可用项目</span>
       </div>
 
       <div class="project-grid">
@@ -305,6 +305,25 @@
           <div class="project-links">
             <a class="primary-link" href="/comment-ai-autopilot/">阅读项目文档 <span class="arrow" aria-hidden="true">→</span></a>
             <a class="secondary-link" href="https://github.com/sunny-335/plugin-comment-ai-autopilot">查看项目源码</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <img class="project-logo" src="/FlashTrip/logo.svg" alt="瞬旅 FlashTrip 标志" width="58" height="58">
+            <span class="status">持续更新</span>
+          </div>
+          <h3>瞬旅 FlashTrip</h3>
+          <p class="project-description">AI 驱动的自研旅行规划应用。涵盖行程拖拽编排、地图与路线、预算分账、协作分享、天气邮件与 PWA 离线能力，单镜像部署、部署即用。</p>
+          <ul class="tags" aria-label="项目技术标签">
+            <li>Vue 3</li>
+            <li>FastAPI</li>
+            <li>SQLite</li>
+            <li>PWA 离线</li>
+          </ul>
+          <div class="project-links">
+            <a class="primary-link" href="/FlashTrip/">阅读项目文档 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="secondary-link" href="https://github.com/sunny-335/FlashTrip">查看项目源码</a>
           </div>
         </article>
 
