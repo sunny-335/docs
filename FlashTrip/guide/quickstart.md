@@ -34,14 +34,21 @@ docker logs flashtrip | grep -A5 "首次启动初始化完成"
 
 首次登录会弹出不可关闭的改密弹窗；改密完成后弹出 AI 连接配置（可「稍后配置」，之后在设置页补配）。
 
-健康检查：
+健康检查分两个口径：
 
 ```bash
+# 存活（进程能响应）：不查数据库，Docker HEALTHCHECK 用的就是它
+curl http://localhost:8000/api/v1/health/live
+
+# 就绪（数据库可用 + 前端产物存在）：未就绪返回 503，供反代 / 编排系统摘流
+curl -f http://localhost:8000/api/v1/health/ready
+
+# 详细状态：始终 200，数据库异常时 status=degraded，供设置页与排障查看
 curl http://localhost:8000/api/v1/health
 ```
 
 ::: warning 端口与反向代理
-容器默认监听 8000。仅更换宿主机端口用 `-p 6781:8000`；如需容器内一并改端口，加 `-e FLASHTRIP_PORT=6781` 并配合 `-p 6781:6781`。反向代理目标必须与容器内端口一致，否则返回 502。
+容器默认监听 8000。仅更换宿主机端口用 `-p 6781:8000`；如需容器内一并改端口，加 `-e FLASHTRIP_PORT=6781` 并配合 `-p 6781:6781`。反向代理目标必须与容器内端口一致，否则返回 502。宿主端口如与容器端口不同，再补一个 `-e FLASHTRIP_HOST_PORT=6781`，设置页生成的更新命令才会保留正确的映射。
 :::
 
 ## Docker Compose
@@ -90,6 +97,7 @@ redis://[username][:password@]host[:port][/db-number]
 | `FLASHTRIP_DATABASE_URL` | 可选：仅用于覆盖 SQLite 文件位置（如 `sqlite:////data/custom.db`）；非 sqlite 连接串会被拒绝 |
 | `FLASHTRIP_REDIS_URL` | 可选：Redis 唯一配置项，完整连接串（见上一节） |
 | `FLASHTRIP_PORT` | 容器内监听端口（默认 8000） |
+| `FLASHTRIP_HOST_PORT` | 宿主端口，仅用于设置页生成更新命令的 `-p` 映射；留空回退 8000 |
 | `FLASHTRIP_DATA_DIR` | 数据目录（默认 `/data`） |
 | `FLASHTRIP_STATIC_DIR` | 前端静态目录（默认 `/app/app/static`） |
 | `FLASHTRIP_LOG_LEVEL` | 日志级别（默认 INFO） |

@@ -35,7 +35,7 @@ docker compose pull && docker compose up -d --force-recreate
 ## 更新后确认
 
 ```bash
-docker exec flashtrip curl -fsS http://127.0.0.1:8000/api/v1/health
+docker exec flashtrip curl -fsS http://127.0.0.1:8000/api/v1/health/live
 ```
 
 容器启动时会自动执行数据库迁移（`alembic upgrade head`），无需手动操作。
@@ -44,6 +44,14 @@ docker exec flashtrip curl -fsS http://127.0.0.1:8000/api/v1/health
 
 「设置 → 版本与更新」会自动对比远端最新版本；有新版本时点「立即更新」会弹出
 已按当前部署填好端口与主密钥的更新命令，复制到服务器粘贴执行即可。
+
+命令里的 `-p 宿主端口:容器端口` 分开取值：
+
+- 容器端口来自 `FLASHTRIP_PORT`（默认 8000）；
+- 宿主端口来自 `FLASHTRIP_HOST_PORT`，未设置时回退 8000。
+
+把实例映射到宿主 8080（`-p 8080:8000`）时，记得同时设置 `-e FLASHTRIP_HOST_PORT=8080`，
+否则生成的更新命令会退回 `-p 8000:8000`，更新后访问端口就变了。
 
 ## 镜像标签
 
