@@ -23,15 +23,15 @@ hero:
 
 features:
   - title: 专注写作
-    details: Tiptap 富文本编辑器、斜杠命令、标题目录、查找替换，以及完整的文字与段落排版能力。
+    details: Tiptap 富文本编辑器、选中浮动工具条、斜杠命令、标题目录、查找替换，以及完整的文字与段落排版能力。
   - title: 原生内容管理
-    details: 文章、草稿、分类、标签、附件、瞬间与评论统一管理，直接对接 Halo Console API。
+    details: 文章、草稿、分类、标签、附件、瞬间、友情链接与订阅未读统一管理，直接对接 Halo Console API。
   - title: AI 辅助创作
     details: 支持续写、选文与全文润色、人性化改写和标题生成，可接入多家 OpenAI 兼容模型服务。
   - title: 离线与多设备
     details: 草稿保存在本机 IndexedDB，配置与草稿可加密同步；安装为 PWA 后获得更接近原生应用的体验。
   - title: 评论消息推送
-    details: 基于 Web Push 的新评论与回复提醒，每台设备独立订阅，关闭应用后仍可接收系统通知。
+    details: 基于 Web Push 的新评论与回复提醒，每台设备独立订阅，支持设备管理与“自己的回复不提醒”。
   - title: 自托管与隐私
     details: 数据服务使用 SQLite，本地与落盘数据均经过加密，站点凭据不经过第三方服务。
 ---
