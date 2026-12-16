@@ -15,6 +15,7 @@ const guideSidebar = [
     items: [
       { text: '写作与发布', link: '/guide/writing' },
       { text: '编辑器插件', link: '/guide/editor-plugins' },
+      { text: '文章组件参考', link: '/guide/content-widgets' },
       { text: '内容与评论管理', link: '/guide/content-management' },
       { text: 'AI 助手', link: '/guide/ai-assistant' },
       { text: 'PWA 与消息推送', link: '/guide/pwa' },

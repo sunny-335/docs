@@ -46,7 +46,7 @@ docker run -d \
 ## 5. 创建并发布文章
 
 1. 返回首页，新建草稿并填写标题与正文。
-2. 使用工具栏或输入 `/` 添加标题、列表、表格、代码块与媒体内容。
+2. 使用工具栏或输入 `/` 添加标题、列表、表格、代码块与媒体内容；已启用对应 Halo 插件时，还可以插入[超链接卡片、文章组件和公式](/guide/editor-plugins)。
 3. 打开发布设置，填写 Slug、摘要，选择分类和标签。
 4. 按需设置封面、可见范围、置顶、评论和发布时间。
 5. 先保存草稿，再选择发布或定时发布。
@@ -57,6 +57,7 @@ docker run -d \
 
 ## 6. 可选：启用增强能力
 
+- 在 Halo 中启用 `plugin-hyperlink-card`、`plugin-content-widgets`、`plugin-kmath`，解锁[超链接卡片、文章组件和公式](/guide/editor-plugins)；[文章组件参考](/guide/content-widgets)列出了全部组件与聊天批量编辑格式。
 - 在 AI 设置中配置模型供应商和 API Key，使用 [AI 助手](/guide/ai-assistant)。
 - 将站点安装为 PWA，在设置中开启 [评论消息推送](/guide/pwa)，并可管理接收推送的设备。
 - 启用 `plugin-links` 后，使用 [友情链接与订阅](/guide/content-management) 管理友链、分组和访客申请。
